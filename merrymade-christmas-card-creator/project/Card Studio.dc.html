@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&family=Homemade+Apple&family=Dancing+Script:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF7F0;-webkit-font-smoothing:antialiased}
+a{color:#3E6650}a:hover{color:#C9585A}
+input[type=range]{accent-color:#4F7A60;width:100%}
+textarea::placeholder{color:rgba(80,70,60,.35)}
+</style>
+</helmet>
+<div style="font-family:'Figtree',sans-serif; color:#3D3530; background:#FBF7F0; min-height:100vh">
+
+<sc-if value="{{ isGallery }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="01 Choose a card" style="padding-bottom:96px">
+    <header style="max-width:1200px; margin:0 auto; padding:{{ navPad }}; display:flex; align-items:center; justify-content:space-between; gap:16px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <div style="width:34px; height:34px; border-radius:11px; background:#F3D9D3; display:grid; place-items:center"><svg viewBox="-50 -50 100 100" width="20" height="20"><g stroke="#C9585A" stroke-width="9" stroke-linecap="round"><path d="M0-42V42M-36-21L36 21M-36 21L36-21"></path></g></svg></div>
+        <span style="font-family:'Instrument Serif',serif; font-size:28px; letter-spacing:-.3px">Merrymade</span>
+      </div>
+      <nav style="display:flex; align-items:center; gap:28px; font-size:15px; font-weight:500">
+        <a href="#cards" style="text-decoration:none; color:#3D3530; display:{{ deskOnly }}">Cards</a>
+        <a href="#how" style="text-decoration:none; color:#3D3530; display:{{ deskOnly }}">How it works</a>
+        <button onClick="{{ startBlank }}" style="font:inherit; font-weight:600; background:#4F7A60; color:#fff; border:none; border-radius:999px; padding:11px 20px; cursor:pointer">Start a card</button>
+      </nav>
+    </header>
+
+    <section style="max-width:1000px; margin:0 auto; padding:{{ heroPad }}; text-align:center; display:flex; flex-direction:column; align-items:center; gap:22px">
+      <span style="background:#E3ECDF; color:#3E6650; font-size:14px; font-weight:600; padding:7px 14px; border-radius:999px">Christmas 2026 · Free to make</span>
+      <h1 style="font-family:'Instrument Serif',serif; font-weight:400; font-size:clamp(48px,7vw,86px); line-height:.98; letter-spacing:-1.5px; margin:0; text-wrap:balance">Christmas cards that look <i style="color:#C9585A">handmade</i>, made in minutes.</h1>
+      <p style="font-size:19px; line-height:1.55; color:#6F645B; max-width:560px; margin:0; text-wrap:pretty">Choose a card, change the colours, move the decorations around, then write your message inside. It looks just like the paper version.</p>
+      <a href="#cards" style="text-decoration:none; font-weight:600; background:#3D3530; color:#fff; border-radius:999px; padding:15px 26px; font-size:16px">Choose a card ↓</a>
+    </section>
+
+    <section id="how" style="max-width:1200px; margin:0 auto; padding:24px 28px 8px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px">
+      <div style="display:flex; gap:14px; align-items:flex-start; padding:20px 22px; background:#fff; border-radius:22px"><span style="flex:none; width:32px; height:32px; border-radius:50%; background:#F6E1DD; color:#B04A4E; font-weight:700; display:grid; place-items:center">1</span><div><div style="font-weight:600; font-size:16px">Pick a card you like</div><div style="font-size:14px; color:#6F645B; margin-top:3px; line-height:1.45">Every design opens ready to change.</div></div></div>
+      <div style="display:flex; gap:14px; align-items:flex-start; padding:20px 22px; background:#fff; border-radius:22px"><span style="flex:none; width:32px; height:32px; border-radius:50%; background:#E3ECDF; color:#3E6650; font-weight:700; display:grid; place-items:center">2</span><div><div style="font-weight:600; font-size:16px">Make it yours</div><div style="font-size:14px; color:#6F645B; margin-top:3px; line-height:1.45">Tap to recolour, drag to move, add bows and beads.</div></div></div>
+      <div style="display:flex; gap:14px; align-items:flex-start; padding:20px 22px; background:#fff; border-radius:22px"><span style="flex:none; width:32px; height:32px; border-radius:50%; background:#F7EDD3; color:#8A6A2A; font-weight:700; display:grid; place-items:center">3</span><div><div style="font-weight:600; font-size:16px">Write inside and send</div><div style="font-size:14px; color:#6F645B; margin-top:3px; line-height:1.45">Open the card, type your wish, share it.</div></div></div>
+    </section>
+
+    <section id="cards" style="max-width:1200px; margin:0 auto; padding:56px 28px 0">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px; flex-wrap:wrap">
+        <h2 style="font-family:'Instrument Serif',serif; font-weight:400; font-size:44px; margin:0; letter-spacing:-.5px">Start from a card</h2>
+        <span style="font-size:15px; color:#6F645B">Tap a card to start changing it</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px">
+        <sc-for list="{{ gallery }}" as="c" hint-placeholder-count="5">
+          <div onClick="{{ c.open }}" style="background:{{ c.bg }}; border-radius:28px; padding:14px 14px 18px; display:flex; flex-direction:column; gap:14px; cursor:{{ c.cursor }}; transition:transform .25s, box-shadow .25s" style-hover="transform:translateY(-4px); box-shadow:0 22px 40px -22px rgba(80,60,40,.4)">
+            <div style="position:relative; aspect-ratio:4/5; border-radius:18px; overflow:hidden; background:#eee">
+              <img src="{{ c.img }}" alt="{{ c.title }}" style="width:100%; height:100%; object-fit:cover; object-position:{{ c.pos }}; transform:{{ c.imgTf }}; transform-origin:bottom center; display:block">
+              <sc-if value="{{ c.soon }}"><span style="position:absolute; top:12px; left:12px; background:rgba(255,255,255,.92); font-size:13px; font-weight:600; padding:6px 11px; border-radius:999px">Coming soon</span></sc-if>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:0 6px">
+              <div style="min-width:0"><div style="font-weight:600; font-size:17px">{{ c.title }}</div><div style="font-size:14px; color:#6F645B; margin-top:2px; line-height:1.4">{{ c.desc }}</div></div>
+              <span style="flex:none; font-size:14px; font-weight:600; background:{{ c.ctaBg }}; color:{{ c.ctaColor }}; padding:9px 14px; border-radius:999px">{{ c.cta }}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div onClick="{{ startBlank }}" style="background:#fff; border-radius:28px; padding:14px 14px 18px; display:flex; flex-direction:column; gap:14px; cursor:pointer; transition:transform .25s" style-hover="transform:translateY(-4px)">
+          <div style="aspect-ratio:4/5; border-radius:18px; background:#F3EEE6; display:grid; place-items:center">
+            <div style="width:52%; aspect-ratio:148/210; background:#FBF6EC; border-radius:2px; box-shadow:0 18px 30px -16px rgba(80,60,40,.45); display:grid; place-items:center; color:#B8AC9F; font-size:40px; font-weight:300">+</div>
+          </div>
+          <div style="padding:0 6px"><div style="font-weight:600; font-size:17px">Blank card</div><div style="font-size:14px; color:#6F645B; margin-top:2px">Start from plain paper</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isTool }}" hint-placeholder-val="{{ false }}">
+  <div style="height:100vh; height:100dvh; display:flex; flex-direction:column">
+    <header style="flex:none; height:{{ barH }}; padding:{{ barPad }}; display:flex; align-items:center; justify-content:space-between; gap:16px">
+      <div onClick="{{ goGallery }}" style="display:flex; align-items:center; gap:10px; cursor:pointer">
+        <div style="width:32px; height:32px; border-radius:10px; background:#F3D9D3; display:grid; place-items:center"><svg viewBox="-50 -50 100 100" width="18" height="18"><g stroke="#C9585A" stroke-width="9" stroke-linecap="round"><path d="M0-42V42M-36-21L36 21M-36 21L36-21"></path></g></svg></div>
+        <span style="font-family:'Instrument Serif',serif; font-size:25px; display:{{ deskOnly }}">Merrymade</span>
+      </div>
+      <sc-if value="{{ isMobile }}"><span style="font-size:14px; font-weight:600; color:#5E544B; white-space:nowrap">{{ mobileStep }}</span></sc-if>
+      <div style="display:{{ deskFlex }}; align-items:center; gap:6px; background:#fff; padding:5px; border-radius:999px; min-width:0; overflow:auto">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <button onClick="{{ s.go }}" style="font:inherit; font-size:14px; font-weight:600; border:none; border-radius:999px; padding:8px 14px; background:{{ s.bg }}; color:{{ s.color }}; cursor:pointer; display:flex; align-items:center; gap:7px; white-space:nowrap">{{ s.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px">
+        <sc-if value="{{ showUndo }}"><button onClick="{{ undo }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:#fff; color:#3D3530; border-radius:999px; padding:{{ nextPad }}; cursor:pointer; white-space:nowrap; opacity:{{ undoOpacity }}">{{ undoLabel }}</button></sc-if>
+        <sc-if value="{{ hasNext }}"><button onClick="{{ next }}" style="font:inherit; font-size:15px; font-weight:600; border:none; background:#4F7A60; color:#fff; border-radius:999px; padding:{{ nextPad }}; cursor:pointer; white-space:nowrap">{{ nextLabel }}</button></sc-if>
+      </div>
+    </header>
+
+    <sc-if value="{{ isEditor }}">
+      <div data-screen-label="02 Design the front" style="flex:1; min-height:0; display:grid; grid-template-columns:{{ edCols }}; grid-template-rows:{{ edRows }}; gap:{{ gridGap }}; padding:{{ gridPad }}">
+        <aside style="background:#fff; border-radius:24px; display:{{ leftDisp }}; flex-direction:column; min-height:0; overflow:hidden; order:2">
+          <div style="flex:none; display:grid; grid-template-columns:1fr 1fr; gap:4px; margin:14px 14px 6px; padding:4px; background:#F4EFE7; border-radius:999px">
+            <button onClick="{{ tabDeco }}" style="font:inherit; font-size:14px; font-weight:600; border:none; border-radius:999px; padding:9px; cursor:pointer; background:{{ tabDecoBg }}; box-shadow:{{ tabDecoShadow }}; color:#3D3530">Decorations</button>
+            <button onClick="{{ tabCard }}" style="font:inherit; font-size:14px; font-weight:600; border:none; border-radius:999px; padding:9px; cursor:pointer; background:{{ tabCardBg }}; box-shadow:{{ tabCardShadow }}; color:#3D3530">Card &amp; paper</button>
+          </div>
+          <div style="flex:1; min-height:0; overflow:auto; padding:12px 18px 22px">
+            <sc-if value="{{ isTabDeco }}">
+              <div style="display:flex; flex-wrap:{{ catWrap }}; overflow-x:auto; gap:6px; margin-bottom:14px; scrollbar-width:none">
+                <sc-for list="{{ cats }}" as="k" hint-placeholder-count="8">
+                  <button onClick="{{ k.pick }}" style="flex:none; white-space:nowrap; font:inherit; font-size:13px; font-weight:600; border:none; border-radius:999px; padding:7px 12px; cursor:pointer; background:{{ k.bg }}; color:{{ k.color }}">{{ k.label }}</button>
+                </sc-for>
+              </div>
+              <div style="font-size:13px; color:#7A6E64; margin-bottom:10px; display:{{ deskOnly }}">Tap one to add it to your card</div>
+              <div style="display:grid; grid-template-columns:{{ libCols }}; gap:8px">
+                <sc-for list="{{ libTiles }}" as="t" hint-placeholder-count="6">
+                  <button onClick="{{ t.add }}" title="{{ t.name }}" style="grid-column:{{ t.span }}; aspect-ratio:{{ t.ar }}; border:none; padding:0; border-radius:16px; background:#F7F3EC; cursor:pointer; overflow:hidden; transition:background .15s" style-hover="background:#EFE7DA">
+                    <dc-import name="CardFace" items="{{ t.items }}" paper="transparent" texture="none" shadow="none" framed="{{ false }}" style="width:100%; height:100%" hint-size="100%,100%"></dc-import>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isTabCard }}">
+              <div style="display:flex; flex-direction:column; gap:26px">
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:12px">Card colour</div>
+                  <div style="display:grid; grid-template-columns:{{ paperCols }}; gap:12px 6px">
+                    <sc-for list="{{ paperOpts }}" as="p" hint-placeholder-count="8">
+                      <button onClick="{{ p.pick }}" style="font:inherit; border:none; background:none; padding:0; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px">
+                        <span style="width:44px; height:44px; border-radius:50%; background:{{ p.c }}; box-shadow:{{ p.ring }}"></span>
+                        <span style="font-size:12px; color:#6F645B">{{ p.n }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:12px">Card size</div>
+                  <div style="display:flex; flex-direction:column; gap:8px">
+                    <sc-for list="{{ sizeOpts }}" as="z" hint-placeholder-count="3">
+                      <button onClick="{{ z.pick }}" style="font:inherit; text-align:left; border:none; border-radius:16px; padding:12px 14px; cursor:pointer; background:{{ z.bg }}; box-shadow:{{ z.ring }}; display:flex; align-items:center; gap:14px; color:#3D3530">
+                        <span style="flex:none; width:34px; height:44px; display:flex; align-items:flex-end; justify-content:center"><span style="width:{{ z.iw }}; aspect-ratio:148/210; background:#fff; border:1.5px solid #B8AC9F; border-radius:2px"></span></span>
+                        <span style="flex:1; min-width:0"><span style="display:block; font-weight:600; font-size:15px">{{ z.n }}</span><span style="display:block; font-size:13px; color:#6F645B">{{ z.sub }}</span></span>
+                        <span style="font-size:12px; color:#7A6E64; white-space:nowrap">{{ z.dims }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:12px">Paper feel</div>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; background:#F4EFE7; border-radius:14px">
+                    <sc-for list="{{ textureOpts }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.pick }}" style="font:inherit; font-size:13px; font-weight:600; border:none; border-radius:10px; padding:9px 4px; cursor:pointer; background:{{ o.bg }}; box-shadow:{{ o.shadow }}; color:#3D3530">{{ o.l }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:12px">Edge</div>
+                  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4px; padding:4px; background:#F4EFE7; border-radius:14px">
+                    <sc-for list="{{ edgeOpts }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.pick }}" style="font:inherit; font-size:13px; font-weight:600; border:none; border-radius:10px; padding:9px 4px; cursor:pointer; background:{{ o.bg }}; box-shadow:{{ o.shadow }}; color:#3D3530">{{ o.l }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </aside>
+
+        <main onPointerDown="{{ deselect }}" style="order:1; position:relative; background:radial-gradient(ellipse at 50% 40%, #F3F5EF, #E6ECE3); border-radius:28px; display:flex; flex-direction:column; align-items:center; gap:10px; padding:14px 14px 12px; box-sizing:border-box; min-height:0; min-width:0; overflow:hidden">
+          <div style="flex:none; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 14px; max-width:calc(100% - 32px); box-sizing:border-box; background:rgba(255,255,255,.75); padding:8px 16px; border-radius:999px; font-size:13px; color:#5E544B; text-align:center">
+            <span style="white-space:nowrap">✋ Drag to move</span><span style="white-space:nowrap">👆 Tap to change</span>
+          </div>
+          <div style="flex:1; min-height:0; width:100%; container-type:size; display:flex; align-items:center; justify-content:center"><div style="height:min({{ cardH }}cqh, calc(92cqw * 1.419)); aspect-ratio:148/210; transition:height .35s ease">
+            <dc-import name="CardFace" items="{{ cardItems }}" paper="{{ paper }}" texture="{{ textureImg }}" shadow="{{ cardShadow }}" framed="{{ true }}" stitched="{{ stitched }}" stitch-color="{{ stitchColor }}" style="width:100%; height:100%" hint-size="100%,100%"></dc-import>
+          </div></div>
+          <div style="flex:none; font-size:13px; color:#6F645B; text-align:center; max-width:calc(100% - 32px)">{{ sizeLabel }}</div>
+        </main>
+
+        <aside style="background:#fff; border-radius:24px; min-height:0; overflow:auto; padding:{{ rightPad }}; display:{{ rightDisp }}; order:3">
+          <sc-if value="{{ hasSel }}">
+            <div style="display:flex; flex-direction:column; gap:22px">
+              <div>
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px"><div><div style="font-family:'Instrument Serif',serif; font-size:30px; line-height:1">{{ selLabel }}</div>
+                <div style="font-size:13px; color:#7A6E64; margin-top:6px">Drag it on the card to move it</div></div>
+                <sc-if value="{{ isMobile }}"><button onClick="{{ deselect }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:#4F7A60; color:#fff; border-radius:999px; padding:9px 16px; cursor:pointer">Done</button></sc-if></div>
+              </div>
+              <sc-if value="{{ selIsText }}">
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Words</div>
+                  <input value="{{ selText }}" onChange="{{ onSelText }}" onFocus="{{ markHist }}" style="font:inherit; font-size:15px; width:100%; box-sizing:border-box; border:1.5px solid #E6DED2; border-radius:12px; padding:10px 12px; outline:none; color:#3D3530; background:#FBF8F3">
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Style</div>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; background:#F4EFE7; border-radius:14px">
+                    <sc-for list="{{ tstyleOpts }}" as="o" hint-placeholder-count="3">
+                      <button onClick="{{ o.pick }}" style="font:inherit; font-size:13px; font-weight:600; border:none; border-radius:10px; padding:9px 2px; cursor:pointer; background:{{ o.bg }}; box-shadow:{{ o.shadow }}; color:#3D3530">{{ o.l }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+              <div>
+                <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">{{ colorLabel }}</div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px">
+                  <sc-for list="{{ colorOpts }}" as="p" hint-placeholder-count="6">
+                    <button onClick="{{ p.pick }}" title="{{ p.n }}" style="width:36px; height:36px; border-radius:50%; border:none; padding:0; cursor:pointer; background:{{ p.c }}; box-shadow:{{ p.ring }}"></button>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ selIsGift }}">
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Pattern</div>
+                  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px">
+                    <sc-for list="{{ patOpts }}" as="o" hint-placeholder-count="6">
+                      <button onClick="{{ o.pick }}" style="font:inherit; border:none; padding:0; background:none; cursor:pointer; display:flex; flex-direction:column; gap:5px; align-items:center">
+                        <span style="width:100%; aspect-ratio:1.4; border-radius:10px; background-color:{{ o.c }}; background-image:{{ o.img }}; background-size:{{ o.size }}; box-shadow:{{ o.ring }}"></span>
+                        <span style="font-size:12px; color:#6F645B">{{ o.n }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Ribbon</div>
+                  <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px">
+                    <sc-for list="{{ ribbonOpts }}" as="p" hint-placeholder-count="5">
+                      <button onClick="{{ p.pick }}" title="{{ p.n }}" style="width:32px; height:32px; border-radius:50%; border:none; padding:0; cursor:pointer; background:{{ p.c }}; box-shadow:{{ p.ring }}"></button>
+                    </sc-for>
+                  </div>
+                  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4px; padding:4px; background:#F4EFE7; border-radius:14px">
+                    <sc-for list="{{ rstyleOpts }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.pick }}" style="font:inherit; font-size:13px; font-weight:600; border:none; border-radius:10px; padding:8px 4px; cursor:pointer; background:{{ o.bg }}; box-shadow:{{ o.shadow }}; color:#3D3530">{{ o.l }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+                <button onClick="{{ toggleHolly }}" style="font:inherit; display:flex; align-items:center; justify-content:space-between; border:none; background:#F7F3EC; border-radius:14px; padding:12px 14px; cursor:pointer; color:#3D3530; font-size:14px; font-weight:600">
+                  <span>Holly on top</span>
+                  <span style="width:40px; height:24px; border-radius:999px; background:{{ hollyTrack }}; position:relative; transition:background .2s"><span style="position:absolute; top:3px; left:{{ hollyKnob }}; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:left .2s"></span></span>
+                </button>
+              </sc-if>
+              <sc-if value="{{ selIsBow }}">
+                <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:4px; padding:4px; background:#F4EFE7; border-radius:14px">
+                  <sc-for list="{{ bstyleOpts }}" as="o" hint-placeholder-count="2">
+                    <button onClick="{{ o.pick }}" style="font:inherit; font-size:13px; font-weight:600; border:none; border-radius:10px; padding:8px 4px; cursor:pointer; background:{{ o.bg }}; box-shadow:{{ o.shadow }}; color:#3D3530">{{ o.l }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <div style="display:flex; flex-direction:column; gap:14px">
+                <label style="display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:600; color:#7A6E64">Size<input type="range" min="{{ selMin }}" max="{{ selMax }}" step="0.5" value="{{ selSize }}" onChange="{{ onSize }}" onPointerDown="{{ markHist }}"></label>
+                <label style="display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:600; color:#7A6E64">Tilt<input type="range" min="-45" max="45" step="1" value="{{ selRot }}" onChange="{{ onRot }}" onPointerDown="{{ markHist }}"></label>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+                <button onClick="{{ dupSel }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:#F4EFE7; border-radius:12px; padding:11px; cursor:pointer; color:#3D3530">Copy</button>
+                <button onClick="{{ frontSel }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:#F4EFE7; border-radius:12px; padding:11px; cursor:pointer; color:#3D3530">Bring to front</button>
+                <button onClick="{{ removeSel }}" style="grid-column:span 2; font:inherit; font-size:14px; font-weight:600; border:none; background:#F9E4E2; border-radius:12px; padding:11px; cursor:pointer; color:#A8464A">Remove from card</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-direction:column; gap:20px">
+              <div style="font-family:'Instrument Serif',serif; font-size:30px; line-height:1.05">Make it yours</div>
+              <div style="display:flex; flex-direction:column; gap:14px; font-size:14px; line-height:1.45; color:#5E544B">
+                <div style="display:flex; gap:12px"><span style="flex:none; width:30px; height:30px; border-radius:50%; background:#F6E1DD; display:grid; place-items:center">✋</span><span>Drag anything on the card to move it.</span></div>
+                <div style="display:flex; gap:12px"><span style="flex:none; width:30px; height:30px; border-radius:50%; background:#E3ECDF; display:grid; place-items:center">🎨</span><span>Tap a present, bow or bead to change its colour.</span></div>
+                <div style="display:flex; gap:12px"><span style="flex:none; width:30px; height:30px; border-radius:50%; background:#F7EDD3; display:grid; place-items:center">➕</span><span>Add more from Decorations on the left.</span></div>
+              </div>
+              <div style="height:1px; background:#EFE8DD"></div>
+              <div style="display:flex; flex-direction:column; gap:8px">
+                <button onClick="{{ resetTpl }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:#F4EFE7; border-radius:12px; padding:11px; cursor:pointer; color:#3D3530">Go back to the original design</button>
+                <button onClick="{{ clearAll }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:none; border-radius:12px; padding:8px; cursor:pointer; color:#A8464A">Remove all decorations</button>
+              </div>
+            </div>
+          </sc-if>
+        </aside>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isInside }}">
+      <div data-screen-label="03 Write inside" style="flex:1; min-height:0; display:grid; grid-template-columns:{{ inCols }}; grid-template-rows:{{ edRows }}; gap:{{ gridGap }}; padding:{{ gridPad }}">
+        <aside style="order:2; background:#fff; border-radius:24px; min-height:0; overflow:auto; padding:{{ rightPad }}; display:flex; flex-direction:column; gap:22px">
+          <div>
+            <div style="font-family:'Instrument Serif',serif; font-size:30px; line-height:1">Write your wish</div>
+            <div style="font-size:14px; color:#6F645B; margin-top:8px; line-height:1.45">Type on the card, or tap a message below to start with it.</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px">
+            <div style="font-size:13px; font-weight:600; color:#7A6E64">Sample wishes</div>
+            <sc-for list="{{ wishes }}" as="w" hint-placeholder-count="6">
+              <button onClick="{{ w.pick }}" style="font:inherit; text-align:left; border:none; background:#F7F3EC; border-radius:14px; padding:12px 14px; cursor:pointer; color:#3D3530; display:flex; flex-direction:column; gap:4px" style-hover="background:#EFE7DA">
+                <span style="font-size:12px; font-weight:700; color:#8A7B6D">{{ w.label }}</span>
+                <span style="font-size:14px; line-height:1.4">{{ w.text }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div>
+            <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Handwriting</div>
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <sc-for list="{{ fontOpts }}" as="f" hint-placeholder-count="3">
+                <button onClick="{{ f.pick }}" style="border:none; border-radius:12px; padding:9px 14px; cursor:pointer; background:{{ f.bg }}; box-shadow:{{ f.ring }}; text-align:left; font-family:{{ f.ff }}; font-size:{{ f.fs }}; color:#3D3530">{{ f.l }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex; gap:24px; flex-wrap:wrap">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Pen colour</div>
+              <div style="display:flex; gap:10px">
+                <sc-for list="{{ inkOpts }}" as="p" hint-placeholder-count="4">
+                  <button onClick="{{ p.pick }}" title="{{ p.n }}" style="width:32px; height:32px; border-radius:50%; border:none; padding:0; cursor:pointer; background:{{ p.c }}; box-shadow:{{ p.ring }}"></button>
+                </sc-for>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#7A6E64; margin-bottom:10px">Text size</div>
+              <div style="display:flex; gap:4px; padding:4px; background:#F4EFE7; border-radius:12px">
+                <sc-for list="{{ tsizeOpts }}" as="o" hint-placeholder-count="3">
+                  <button onClick="{{ o.pick }}" style="font:inherit; font-size:13px; font-weight:600; border:none; border-radius:9px; padding:6px 12px; cursor:pointer; background:{{ o.bg }}; box-shadow:{{ o.shadow }}; color:#3D3530">{{ o.l }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <main style="order:1; position:relative; background:radial-gradient(ellipse at 50% 40%, #F3F5EF, #E6ECE3); border-radius:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:{{ mainGap }}; min-height:0; overflow:hidden; container-type:size">
+          <div style="flex:none; position:relative; height:{{ spreadH }}; width:{{ spreadW }}; aspect-ratio:296/210; max-width:{{ spreadMax }}; perspective:2600px; transform:translateX({{ spreadShift }}); transition:transform 1.2s cubic-bezier(.6,.1,.2,1)">
+            <div style="position:absolute; left:50%; top:0; width:50%; height:100%; container-type:size; background-color:{{ paper }}; background-image:{{ textureImg }}; border-radius:0 3px 3px 0; box-shadow:{{ cardShadow }}">
+              <div style="position:absolute; inset:0 auto 0 0; width:8%; background:linear-gradient(90deg, rgba(70,50,30,.13), rgba(70,50,30,0)); pointer-events:none"></div>
+              <textarea value="{{ msg }}" onChange="{{ onMsg }}" placeholder="Dear …" style="position:absolute; top:12%; left:11%; right:9%; bottom:10%; background:transparent; border:none; outline:none; resize:none; font-family:{{ msgFont }}; font-size:{{ msgFs }}; line-height:1.45; color:{{ ink }}; pointer-events:{{ msgPE }}"></textarea>
+            </div>
+            <div style="position:absolute; left:50%; top:0; width:50%; height:100%; transform-style:preserve-3d; transform-origin:left center; transform:{{ coverTf }}; transition:transform 1.3s cubic-bezier(.6,.1,.2,1); z-index:2">
+              <div style="position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden">
+                <dc-import name="CardFace" items="{{ staticItems }}" paper="{{ paper }}" texture="{{ textureImg }}" shadow="{{ cardShadow }}" framed="{{ true }}" stitched="{{ stitched }}" stitch-color="{{ stitchColor }}" style="width:100%; height:100%" hint-size="100%,100%"></dc-import>
+              </div>
+              <div style="position:absolute; inset:0; transform:rotateY(180deg); backface-visibility:hidden; -webkit-backface-visibility:hidden; background-color:{{ paper }}; background-image:{{ textureImg }}; border-radius:3px 0 0 3px; box-shadow:0 26px 50px -20px rgba(80,60,40,.4)">
+                <div style="position:absolute; inset:0 0 0 auto; width:10%; background:linear-gradient(270deg, rgba(70,50,30,.12), rgba(70,50,30,0))"></div>
+              </div>
+            </div>
+          </div>
+          <button onClick="{{ toggleOpen }}" style="font:inherit; font-size:14px; font-weight:600; border:none; background:rgba(255,255,255,.85); border-radius:999px; padding:10px 18px; cursor:pointer; color:#3D3530">{{ openLabel }}</button>
+        </main>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSend }}">
+      <div data-screen-label="04 Send" style="flex:1; min-height:0; display:grid; grid-template-columns:{{ sendCols }}; grid-template-rows:{{ sendRows }}; gap:{{ gridGap }}; padding:{{ gridPad }}">
+        <main style="background:radial-gradient(ellipse at 50% 40%, #F3F5EF, #E6ECE3); border-radius:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:{{ mainGap }}; padding:14px; box-sizing:border-box; min-height:0; overflow:hidden">
+          <div style="flex:1; min-height:0; width:100%; container-type:size; display:flex; align-items:center; justify-content:center"><div style="height:min(94cqh, calc(84cqw * 1.419)); aspect-ratio:148/210">
+            <sc-if value="{{ sendFront }}">
+              <dc-import name="CardFace" items="{{ staticItems }}" paper="{{ paper }}" texture="{{ textureImg }}" shadow="{{ cardShadow }}" framed="{{ true }}" stitched="{{ stitched }}" stitch-color="{{ stitchColor }}" style="width:100%; height:100%" hint-size="100%,100%"></dc-import>
+            </sc-if>
+            <sc-if value="{{ sendInside }}">
+              <div style="position:relative; width:100%; height:100%; container-type:size; background-color:{{ paper }}; background-image:{{ textureImg }}; border-radius:3px; box-shadow:{{ cardShadow }}">
+                <div style="position:absolute; top:12%; left:11%; right:9%; bottom:10%; white-space:pre-wrap; overflow:hidden; font-family:{{ msgFont }}; font-size:{{ msgFs }}; line-height:1.45; color:{{ ink }}">{{ msgShown }}</div>
+              </div>
+            </sc-if>
+          </div></div>
+          <div style="display:flex; gap:4px; padding:4px; background:rgba(255,255,255,.8); border-radius:999px">
+            <button onClick="{{ showFront }}" style="font:inherit; font-size:14px; font-weight:600; border:none; border-radius:999px; padding:8px 16px; cursor:pointer; background:{{ frontBg }}; color:#3D3530">Front</button>
+            <button onClick="{{ showInside }}" style="font:inherit; font-size:14px; font-weight:600; border:none; border-radius:999px; padding:8px 16px; cursor:pointer; background:{{ insideBg }}; color:#3D3530">Inside</button>
+          </div>
+        </main>
+        <aside style="background:#fff; border-radius:24px; padding:{{ sendPad }}; display:flex; flex-direction:column; gap:26px; overflow:auto">
+          <div>
+            <span style="display:inline-block; background:#E3ECDF; color:#3E6650; font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px">Ready to send</span>
+            <h2 style="font-family:'Instrument Serif',serif; font-weight:400; font-size:{{ sendH }}; line-height:1; margin:16px 0 10px; letter-spacing:-.5px">Your card is ready</h2>
+            <div style="font-size:15px; color:#6F645B">{{ summary }}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <button onClick="{{ sendEmail }}" style="font:inherit; font-size:16px; font-weight:600; border:none; background:#4F7A60; color:#fff; border-radius:16px; padding:16px; cursor:pointer">Send by email</button>
+            <button onClick="{{ copyLink }}" style="font:inherit; font-size:16px; font-weight:600; border:none; background:#F4EFE7; color:#3D3530; border-radius:16px; padding:16px; cursor:pointer">Copy a link to share</button>
+            <button onClick="{{ download }}" style="font:inherit; font-size:16px; font-weight:600; border:none; background:#F4EFE7; color:#3D3530; border-radius:16px; padding:16px; cursor:pointer">Download to print at home</button>
+          </div>
+          <div style="height:1px; background:#EFE8DD"></div>
+          <div style="display:flex; gap:18px; font-size:14px; font-weight:600">
+            <a href="#" onClick="{{ editFront }}" style="color:#3E6650">Edit the front</a>
+            <a href="#" onClick="{{ editInside }}" style="color:#3E6650">Edit the message</a>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}">
+  <div style="position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:#3D3530; color:#fff; font-size:15px; font-weight:500; padding:13px 22px; border-radius:999px; box-shadow:0 12px 30px -10px rgba(0,0,0,.4); z-index:100">{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const BERRY='#C9585A', PINE='#4F7A60', CREAM='#F6EEDF', GOLD='#D4AE62', TWINE='#B89470';
+const PAPERS=[['Ivory','#F4ECDD'],['Snow','#FBF9F4'],['Kraft','#D6BC96'],['Blush','#F3D9D3'],['Sage','#D5E2D1'],['Butter','#F4E7C2'],['Frost','#DCE6EC'],['Berry','#E7B3B0']];
+const GIFT=[['Berry','#C9585A','#FBEFE6'],['Pine','#4F7A60','#EAF0E2'],['Blush','#EDC3C0','#C9585A'],['Kraft','#C4A07A','#8E6A48'],['Mustard','#D3AE5A','#FBF3DE'],['Sage','#A6C3A3','#F6F3E8'],['Cream','#F3ECDC','#C9585A'],['Frost','#B9CFDC','#FFFFFF']];
+const PATS=[['plain','Plain'],['dots','Dots'],['stripes','Stripes'],['gingham','Gingham'],['flowers','Flowers'],['leaves','Leaves']];
+const COLORS={
+  snow:[['Pine','#4F7A60'],['Sage','#8FB38F'],['Mint','#BFD6B8'],['Cream','#F7F1E3'],['Frost','#C9DCE6'],['Gold','#D4AE62'],['Blush','#EBB9B6']],
+  pearl:[['Pearl','#F5F1EA'],['Gold','#D4AE62'],['Rose gold','#D9A38E'],['Berry','#C9585A'],['Silver','#CFD3D6'],['Sage','#A6C3A3']],
+  button:[['Light wood','#E2C29C'],['Walnut','#9A7155'],['Cream','#F1E8D6'],['Sage','#A6C3A3'],['Berry','#C9585A'],['Butter','#E9CF86']],
+  bow:[['Cream','#F6EEDF'],['Berry','#C9585A'],['Pine','#4F7A60'],['Blush','#EBB9B6'],['Gold','#D4AE62'],['Twine','#B89470']],
+  holly:[['Pine','#4F7A60'],['Sage','#8FB38F'],['Gold','#D4AE62']],
+  sprig:[['Pine','#4F7A60'],['Sage','#8FB38F'],['Frosty','#BFD6B8']],
+  star:[['Gold','#D4AE62'],['Silver','#CFD3D6'],['Cream','#F6EEDF'],['Berry','#C9585A']],
+  text:[['Gold','#9A7444'],['Berry','#9E3D45'],['Pine','#3E6650'],['Cocoa','#6B4B3A']],
+};
+COLORS.gift=GIFT.map(g=>[g[0],g[1]]);
+const RIBBONS=[['Cream','#F6EEDF'],['Berry','#C9585A'],['Pine','#4F7A60'],['Gold','#D4AE62'],['Blush','#EBB9B6']];
+const LABEL={gift:'Present',snow:'Snowflake',pearl:'Pearl',button:'Button',bow:'Bow',holly:'Holly',sprig:'Pine sprig',star:'Star',text:'Words'};
+const RANGE={gift:[10,40],snow:[6,30],pearl:[1,8],button:[4,20],bow:[8,40],holly:[8,30],sprig:[10,40],star:[4,20],text:[15,80]};
+const TF={strip:.14,script:.16,stamp:.09};
+const SIZES=[{id:'a5',n:'A5 card',sub:'An A4 sheet folded in half',dims:'148 × 210 mm',h:'96',iw:'26px'},{id:'a6',n:'A6 card',sub:'An A5 sheet folded in half',dims:'105 × 148 mm',h:'76',iw:'19px'},{id:'a7',n:'Mini A7',sub:'An A6 sheet folded in half',dims:'74 × 105 mm',h:'56',iw:'13px'}];
+const enc=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const noise=(a,f)=>enc(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${f||.85}' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 ${a} 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`);
+const flecks=enc(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .14 0 0 0 -14 10.6'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>`);
+const TEXTURES={
+  smooth:noise(.07),
+  linen:`${noise(.08)}, repeating-linear-gradient(0deg, rgba(90,70,40,.04) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(90,70,40,.04) 0 1px, transparent 1px 3px)`,
+  flecked:`${flecks}, ${noise(.14)}`,
+};
+function pat(p,m){
+  if(p==='dots') return {img:`radial-gradient(circle, ${m} 22%, transparent 25%)`,size:'18% 18%'};
+  if(p==='stripes') return {img:`repeating-linear-gradient(90deg, ${m} 0 5%, transparent 5% 14%)`,size:'auto'};
+  if(p==='gingham') return {img:`linear-gradient(90deg, ${m}88 50%, transparent 50%), linear-gradient(${m}88 50%, transparent 50%)`,size:'20% 20%'};
+  if(p==='flowers') return {img:enc(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='${m}'>${[0,72,144,216,288].map(a=>`<ellipse cx='20' cy='14' rx='3' ry='5' transform='rotate(${a} 20 20)'/>`).join('')}<circle cx='3' cy='3' r='1.6'/><circle cx='37' cy='37' r='1.6'/><circle cx='3' cy='37' r='1.2'/></g></svg>`),size:'34% 34%'};
+  if(p==='leaves') return {img:enc(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='${m}'><path d='M8 30 Q12 14 28 9 Q24 26 8 30Z'/><path d='M30 38 Q32 30 39 28 Q37 35 30 38Z'/><circle cx='6' cy='8' r='1.5'/></g></svg>`),size:'30% 30%'};
+  return {img:'none',size:'auto'};
+}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ring=a=>a?'0 0 0 2px #fff, 0 0 0 4px #4F7A60':'inset 0 0 0 1px rgba(0,0,0,.12)';
+const seg=a=>({bg:a?'#fff':'transparent',shadow:a?'0 1px 3px rgba(60,40,20,.15)':'none'});
+
+function tplItems(k){
+  let s=7; const r=()=>(s=(s*9301+49297)%233280)/233280;
+  const o=[];
+  if(k==='gifts'){
+    o.push({type:'gift',x:50,y:31,size:22,color:'#C9585A',pattern:'dots',ribbon:CREAM,rstyle:'twine',holly:true});
+    o.push({type:'gift',x:39.5,y:48.5,size:23,color:'#4F7A60',pattern:'leaves',ribbon:BERRY,rstyle:'twine',holly:false});
+    o.push({type:'gift',x:61,y:49.5,size:19,color:'#EDC3C0',pattern:'flowers',ribbon:PINE,rstyle:'satin',holly:true});
+    o.push({type:'gift',x:38,y:67.5,size:25,color:'#C4A07A',pattern:'plain',ribbon:BERRY,rstyle:'satin',holly:true});
+    o.push({type:'gift',x:62,y:67.5,size:24,color:'#D3AE5A',pattern:'flowers',ribbon:CREAM,rstyle:'twine',holly:true});
+    return {paper:'#F4ECDD',texture:'smooth',edge:'plain',items:o};
+  }
+  if(k==='tree'){
+    const cols=['#4F7A60','#8FB38F','#BFD6B8','#4F7A60','#F7F1E3','#8FB38F','#4F7A60','#BFD6B8'];
+    let c=0;
+    for(let i=0;i<7;i++){const n=i+1,hw=3+i*5.4;for(let j=0;j<n;j++){const x=n===1?50:50-hw+2*hw*j/(n-1);o.push({type:'snow',x:x+(r()-.5)*3,y:25+i*7.6+(r()-.5)*2,size:13+r()*5,rot:r()*60,color:cols[c++%cols.length]});}}
+    for(let i=1;i<7;i++){for(let j=0;j<i;j++){const hw=3+(i-.5)*5.4,x=i===1?50:50-hw*.8+1.6*hw*j/Math.max(1,i-1);o.push({type:'snow',x:x+(r()-.5)*3,y:21.5+i*7.6,size:10+r()*4,rot:r()*60,color:cols[(c+=3)%cols.length]});}}
+    [[46,36],[57,42],[44,52],[55,58],[38,64],[62,66]].forEach(([x,y])=>o.push({type:'pearl',x,y,size:3.4,color:'#F5F1EA'}));
+    [[30,30],[70,28],[24,46],[76,50],[19,64],[81,62],[34,21],[66,19],[78,80],[22,82]].forEach(([x,y])=>o.push({type:'pearl',x,y,size:1.4,color:GOLD}));
+    o.push({type:'star',x:50,y:19.5,size:10,color:GOLD});
+    o.push({type:'bow',x:50,y:78,size:15,color:TWINE,bstyle:'twine'});
+    o.push({type:'text',x:50,y:86.5,size:34,color:'#9A7444',tstyle:'strip',text:'Merry Christmas'});
+    return {paper:'#FBF9F4',texture:'linen',edge:'plain',items:o};
+  }
+  if(k==='wreath'){
+    const cx=50,cy=42,rx=25,ry=25*148/210;
+    for(let i=0;i<14;i++){const a=i/14*Math.PI*2;o.push({type:'sprig',x:cx+rx*1.05*Math.cos(a),y:cy+ry*1.05*Math.sin(a),size:22,rot:a*180/Math.PI+90+(r()-.5)*30,color:i%2?'#8FB38F':'#4F7A60'});}
+    const woods=['#E2C29C','#9A7155','#E2C29C','#E9CF86','#F1E8D6'],pearls=['#D4AE62','#F5F1EA','#D9A38E','#D4AE62'];
+    for(let i=0;i<20;i++){const a=(i+.3)/20*Math.PI*2,j=1+(r()-.5)*.14;
+      if(i%2===0) o.push({type:'button',x:cx+rx*j*Math.cos(a),y:cy+ry*j*Math.sin(a),size:9+r()*4,rot:r()*90,color:woods[i/2%woods.length]});
+      else o.push({type:'pearl',x:cx+rx*j*Math.cos(a),y:cy+ry*j*Math.sin(a),size:5+r()*1.5,color:pearls[(i-1)/2%pearls.length]});}
+    [[66,34],[36,50],[58,56]].forEach(([x,y])=>o.push({type:'star',x,y,size:3.4,color:GOLD,rot:r()*40}));
+    o.push({type:'bow',x:50,y:cy-ry-1,size:24,color:CREAM,bstyle:'satin'});
+    o.push({type:'text',x:50,y:79,size:52,color:'#9E3D45',tstyle:'script',text:'Merry Christmas'});
+    return {paper:'#D6BC96',texture:'flecked',edge:'stitched',items:o};
+  }
+  return {paper:'#F4ECDD',texture:'smooth',edge:'plain',items:[]};
+}
+
+const LIB={
+  gifts:{label:'Presents',items:[['#C9585A','dots',CREAM,'twine'],['#4F7A60','leaves',BERRY,'twine'],['#EDC3C0','flowers',PINE,'satin'],['#C4A07A','stripes',BERRY,'satin'],['#D3AE5A','flowers',CREAM,'twine'],['#A6C3A3','gingham',BERRY,'twine']].map(([color,pattern,ribbon,rstyle])=>({type:'gift',color,pattern,ribbon,rstyle,holly:true,size:22}))},
+  snow:{label:'Snowflakes',items:['#4F7A60','#8FB38F','#BFD6B8','#F7F1E3','#C9DCE6','#D4AE62'].map(color=>({type:'snow',color,size:15}))},
+  beads:{label:'Pearls',items:[['#F5F1EA',3.4],['#D4AE62',3.4],['#D9A38E',3.4],['#C9585A',3.4],['#CFD3D6',3.4],['#D4AE62',1.6]].map(([color,size])=>({type:'pearl',color,size}))},
+  buttons:{label:'Buttons',items:['#E2C29C','#9A7155','#F1E8D6','#A6C3A3','#C9585A','#E9CF86'].map(color=>({type:'button',color,size:10}))},
+  bows:{label:'Bows',items:[[CREAM,'satin'],[BERRY,'satin'],[PINE,'satin'],['#EBB9B6','satin'],[TWINE,'twine'],[BERRY,'twine']].map(([color,bstyle])=>({type:'bow',color,bstyle,size:22}))},
+  green:{label:'Greenery',items:[{type:'holly',color:PINE,size:16},{type:'holly',color:'#8FB38F',size:16},{type:'sprig',color:PINE,size:22},{type:'sprig',color:'#8FB38F',size:22},{type:'star',color:GOLD,size:10},{type:'star',color:'#CFD3D6',size:10}]},
+  words:{label:'Words',items:[['Merry Christmas','strip','#9A7444',34],['Merry Christmas','script','#9E3D45',50],["Season's Greetings",'stamp','#3E6650',40],['Joy','script','#9E3D45',50],['Noel','strip','#3E6650',34],['Happy Holidays','script','#3E6650',50]].map(([text,tstyle,color,size])=>({type:'text',text,tstyle,color,size}))},
+};
+const PREV={gift:50,snow:62,pearl:34,button:50,bow:66,holly:72,sprig:82,star:52};
+const WISHES=[
+  ['Warm & classic','Wishing you a Christmas full of warm lights, good food and the people you love most. Merry Christmas!'],
+  ['Peaceful','May your home be filled with laughter and your days with peace this festive season.'],
+  ['For far-away friends','Thinking of you this Christmas and sending a big hug from all of us. Have a wonderful holiday and a happy New Year!'],
+  ['Thank you','Merry Christmas! Thank you for being such a lovely part of our year.'],
+  ['For grandparents','To the best grandparents in the world. We love you to the North Pole and back. Merry Christmas!'],
+  ['Short & formal',"Season's greetings and warmest wishes for a bright and happy New Year."],
+];
+const FONTS=[['caveat','Everyday',"'Caveat', cursive",'22px'],['apple','Fountain pen',"'Homemade Apple', cursive",'15px'],['dancing','Elegant',"'Dancing Script', cursive",'21px']];
+const FONT_SCALE={caveat:1,apple:.62,dancing:.88};
+const INKS=[['Blue-black','#34405A'],['Berry','#9E3D45'],['Pine','#3E6650'],['Cocoa','#5A4032']];
+const TSIZE={s:5.4,m:6.6,l:8};
+
+class Component extends DCLogic {
+  state={vw:typeof window!=='undefined'?window.innerWidth:1200,screen:'gallery',tpl:'gifts',paper:'#F4ECDD',texture:'smooth',edge:'plain',size:'a5',items:[],sel:null,tab:'deco',cat:'gifts',hist:[],msg:'',font:'caveat',ink:'#34405A',tsize:'m',opened:false,sendView:'front',toast:null};
+  n=0;
+  componentDidMount(){ this.onResize=()=>this.setState({vw:window.innerWidth}); window.addEventListener('resize',this.onResize); this.onKey=e=>{
+    if(this.state.screen!=='editor'||!this.state.sel) return;
+    const tg=e.target.tagName; if(tg==='INPUT'||tg==='TEXTAREA') return;
+    if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();this.removeSel();}
+    const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(d){e.preventDefault();this.upd(it=>({x:clamp(it.x+d[0]*.6,0,100),y:clamp(it.y+d[1]*.6,0,100)}));}
+  }; window.addEventListener('keydown',this.onKey); }
+  componentWillUnmount(){ window.removeEventListener('resize',this.onResize); window.removeEventListener('keydown',this.onKey); clearTimeout(this.tt); }
+  id(){ return 'e'+(++this.n); }
+  snap(){ const {items,paper,texture,edge,size}=this.state; return JSON.stringify({items,paper,texture,edge,size}); }
+  markHist=()=>this.setState(s=>({hist:[...s.hist.slice(-40),this.snap()]}));
+  commit(patch){ const sn=this.snap(); this.setState(s=>({hist:[...s.hist.slice(-40),sn],...(typeof patch==='function'?patch(s):patch)})); }
+  undo=()=>{ const h=this.state.hist; if(!h.length) return; this.setState({...JSON.parse(h[h.length-1]),hist:h.slice(0,-1),sel:null}); };
+  upd(fn){ this.setState(s=>({items:s.items.map(it=>it.id===s.sel?{...it,...fn(it)}:it)})); }
+  updC(patch){ this.commit(s=>({items:s.items.map(it=>it.id===s.sel?{...it,...patch}:it)})); }
+  load(k){ const t=tplItems(k); this.setState({screen:'editor',tpl:k,paper:t.paper,texture:t.texture,edge:t.edge,items:t.items.map(it=>({rot:0,...it,id:this.id()})),sel:null,hist:[],tab:'deco',msg:this.state.msg}); }
+  toast(t){ clearTimeout(this.tt); this.setState({toast:t}); this.tt=setTimeout(()=>this.setState({toast:null}),2600); }
+  go(scr){
+    if(scr==='gallery'){ this.setState({screen:'gallery'}); return; }
+    this.setState({screen:scr,sel:null,opened:false,sendView:'front'});
+    if(scr==='inside') setTimeout(()=>this.setState({opened:true}),450);
+  }
+  elDown(id,e){
+    e.stopPropagation(); e.preventDefault();
+    const card=e.currentTarget.closest('[data-cardface]'); if(!card) return;
+    const r=card.getBoundingClientRect(), it=this.state.items.find(x=>x.id===id);
+    this.drag={id,sx:e.clientX,sy:e.clientY,ox:it.x,oy:it.y,w:r.width,h:r.height,snap:this.snap(),moved:false};
+    this.setState({sel:id});
+    window.addEventListener('pointermove',this.onMove);
+    window.addEventListener('pointerup',this.onUp);
+  }
+  onMove=e=>{
+    const d=this.drag; if(!d) return;
+    if(!d.moved){ if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<3) return; d.moved=true; this.setState(s=>({hist:[...s.hist.slice(-40),d.snap]})); }
+    const x=clamp(d.ox+(e.clientX-d.sx)/d.w*100,0,100), y=clamp(d.oy+(e.clientY-d.sy)/d.h*100,0,100);
+    this.setState(s=>({items:s.items.map(it=>it.id===d.id?{...it,x,y}:it)}));
+  };
+  onUp=()=>{ window.removeEventListener('pointermove',this.onMove); window.removeEventListener('pointerup',this.onUp); this.drag=null; };
+  add(proto){
+    const id=this.id();
+    this.commit(s=>({items:[...s.items,{rot:0,...proto,id,x:50+(Math.random()-.5)*16,y:46+(Math.random()-.5)*16}],sel:id}));
+  }
+  removeSel=()=>{ this.commit(s=>({items:s.items.filter(it=>it.id!==s.sel),sel:null})); };
+  view(it,i,opt){
+    const v={id:it.id,left:it.x+'%',top:it.y+'%',width:it.type==='text'?'max-content':it.size+'cqmin',tf:`translate(-50%,-50%) rotate(${it.rot||0}deg)`,z:i+1,sel:opt.sel===it.id,cursor:opt.down?'grab':'default',down:opt.down?(e=>this.elDown(it.id,e)):undefined};
+    const c=it.color; v.color=c;
+    switch(it.type){
+      case 'gift':{ const g=GIFT.find(x=>x[1]===c)||GIFT[0], p=pat(it.pattern,g[2]);
+        Object.assign(v,{isGift:true,pImg:p.img,pSize:p.size,ribbon:it.ribbon,ribbonBg:it.rstyle==='twine'?`repeating-linear-gradient(135deg, ${it.ribbon} 0 2px, #FFFDF7 2px 4px)`:it.ribbon,holly:!!it.holly,leaf:PINE,berry:c===BERRY?'#A8464A':BERRY}); break; }
+      case 'snow': v.isSnow=true; break;
+      case 'pearl': v.isPearl=true; v.bg=`radial-gradient(circle at 32% 28%, #fff 0 9%, ${c} 45%, color-mix(in oklab, ${c}, #3a2a1a 32%) 100%)`; break;
+      case 'button': v.isButton=true; break;
+      case 'bow': if(it.bstyle==='twine') v.isBowTwine=true; else v.isBowSatin=true; break;
+      case 'holly': v.isHolly=true; v.leaf=c; v.berry=BERRY; break;
+      case 'sprig': v.isSprig=true; break;
+      case 'star': v.isStar=true; break;
+      case 'text': { const st=it.tstyle;
+        Object.assign(v,{isText:true,text:it.text,ink:c,font:{strip:"'Dancing Script', cursive",script:"'Great Vibes', cursive",stamp:"'Instrument Serif', serif"}[st],fs:(it.size*TF[st]).toFixed(2)+'cqmin',
+          tagBg:st==='strip'?'#FBF6EC':st==='stamp'?'rgba(255,255,255,.5)':'transparent',pad:st==='script'?'0 .1em':st==='strip'?'.3em 1.4em .4em':'.35em 1em .3em',
+          shadow:st==='strip'?'0 1px 1px rgba(0,0,0,.12), 0 3px 6px -2px rgba(0,0,0,.22)':'none',tt:st==='stamp'?'uppercase':'none',ls:st==='stamp'?'.14em':'0',border:st==='stamp'?`1px solid ${c}`:'none'}); }
+    }
+    return v;
+  }
+  libTiles(cat){
+    this._lib=this._lib||{};
+    if(!this._lib[cat]) this._lib[cat]=LIB[cat].items.map(p=>{
+      const isT=p.type==='text';
+      const pv={rot:0,...p,id:'p',x:50,y:p.type==='gift'?56:50,size:isT?(p.tstyle==='stamp'?90:p.tstyle==='strip'?95:110):(p.type==='pearl'&&p.size<2?14:PREV[p.type])};
+      return {items:[this.view(pv,0,{})],span:isT?'1 / -1':'auto',ar:isT?'3.2':'1',name:isT?p.text:LABEL[p.type],add:()=>this.add(p)};
+    });
+    return this._lib[cat];
+  }
+  renderVals(){
+    const S=this.state, scr=S.screen;
+    const sel=S.items.find(it=>it.id===S.sel);
+    const sz=SIZES.find(z=>z.id===S.size);
+    const paperName=(PAPERS.find(p=>p[1]===S.paper)||['Custom'])[0];
+    const stepDefs=[['gallery','Choose a card'],['editor','Design the front'],['inside','Write inside'],['send','Send']];
+    const si=stepDefs.findIndex(d=>d[0]===scr);
+    const items=S.items.map((it,i)=>this.view(it,i,{sel:S.sel,down:true}));
+    const staticItems=S.items.map((it,i)=>this.view(it,i,{}));
+    const gallery=[
+      {k:'tree',title:'Snowflake tree',desc:'Punched snowflakes, pearls and a gold star',img:'assets/card-tree.jpg',pos:'center 60%',bg:'#E3ECDF'},
+      {k:'gifts',title:'Stack of presents',desc:'Five patterned presents with holly',img:'assets/card-gifts.jpg',pos:'center 45%',bg:'#F6E1DD'},
+      {k:'wreath',title:'Button wreath',desc:'Buttons, pearls and a satin bow',img:'assets/card-wreath.jpg',pos:'center bottom',bg:'#F7EDD3',imgTf:'scale(1.12)'},
+      {k:'reindeer',title:'Curly reindeer',desc:'Paper-curl antlers and a red nose',img:'assets/card-reindeer.jpg',pos:'center 50%',bg:'#E4ECF0',soon:true},
+      {k:'ginger',title:'Gingerbread house',desc:'Iced roof and candy canes',img:'assets/card-gingerbread.jpg',pos:'center 50%',bg:'#F6E1DD',soon:true},
+    ].map(c=>({...c,imgTf:c.imgTf||'none',cursor:c.soon?'default':'pointer',cta:c.soon?'Soon':'Customise',ctaBg:c.soon?'rgba(255,255,255,.6)':'#fff',ctaColor:c.soon?'#8A7B6D':'#3D3530',open:()=>{ if(!c.soon) this.load(c.k); }}));
+    const type=sel&&sel.type;
+    const colorList=type?COLORS[type]:[];
+    const g=type==='gift'?(GIFT.find(x=>x[1]===sel.color)||GIFT[0]):null;
+    const fnt=FONTS.find(f=>f[0]===S.font);
+    const M=S.vw<760;
+    return {
+      isMobile:M, deskOnly:M?'none':'inline', deskFlex:M?'none':'flex',
+      navPad:M?'16px 18px':'22px 28px', heroPad:M?'36px 20px 28px':'64px 28px 40px',
+      barH:M?'58px':'68px', barPad:M?'0 12px':'0 20px', nextPad:M?'9px 14px':'11px 20px',
+      undoLabel:M?'↶':'↶ Undo', mobileStep:'Step '+(si+1)+' of 4',
+      edCols:M?'minmax(0,1fr)':'minmax(250px,330px) minmax(0,1fr) minmax(230px,290px)',
+      edRows:M?'minmax(0,1fr) minmax(0,42%)':'minmax(0,1fr)',
+      inCols:M?'minmax(0,1fr)':'340px minmax(0,1fr)',
+      sendCols:M?'minmax(0,1fr)':'minmax(0,1.3fr) minmax(320px,1fr)', sendRows:M?'minmax(0,55%) auto':'minmax(0,1fr)',
+      gridGap:M?'10px':'14px', gridPad:M?'0 10px 10px':'0 14px 14px',
+      leftDisp:M&&sel?'none':'flex', rightDisp:M&&!sel?'none':'block', rightPad:M?'18px 16px':'22px 20px',
+      libCols:M?'repeat(4,1fr)':'repeat(3,1fr)', paperCols:'repeat(4,1fr)', catWrap:M?'nowrap':'wrap',
+      spreadH:'auto', spreadW:M?'min(172cqw, calc(76cqh * 1.4095))':'min(92cqw, calc(76cqh * 1.4095))', spreadMax:'none', mainGap:M?'12px':'22px',
+      sendPad:M?'22px 18px':'40px 34px', sendH:M?'34px':'48px',
+      isGallery:scr==='gallery', isTool:scr!=='gallery', isEditor:scr==='editor', isInside:scr==='inside', isSend:scr==='send',
+      gallery, startBlank:()=>this.load('blank'), goGallery:()=>this.go('gallery'),
+      steps:stepDefs.map((d,i)=>({label:i<si?'✓ '+d[1].split(' ')[0]:i===si?`${i+1}  ${d[1]}`:`${i+1}`,bg:i===si?'#4F7A60':i<si?'#E3ECDF':'transparent',color:i===si?'#fff':i<si?'#3E6650':'#8A7B6D',go:()=>this.go(d[0])})),
+      showUndo:scr==='editor', undo:this.undo, undoOpacity:S.hist.length?1:.4,
+      hasNext:scr!=='send', nextLabel:scr==='editor'?'Next: write inside →':'Finish card →', next:()=>this.go(scr==='editor'?'inside':'send'),
+      tabDeco:()=>this.setState({tab:'deco'}), tabCard:()=>this.setState({tab:'card'}),
+      isTabDeco:S.tab==='deco', isTabCard:S.tab==='card',
+      tabDecoBg:S.tab==='deco'?'#fff':'transparent', tabCardBg:S.tab==='card'?'#fff':'transparent',
+      tabDecoShadow:S.tab==='deco'?'0 1px 3px rgba(60,40,20,.15)':'none', tabCardShadow:S.tab==='card'?'0 1px 3px rgba(60,40,20,.15)':'none',
+      cats:Object.keys(LIB).map(k=>({label:LIB[k].label,bg:S.cat===k?'#3D3530':'#F4EFE7',color:S.cat===k?'#fff':'#3D3530',pick:()=>this.setState({cat:k})})),
+      libTiles:this.libTiles(S.cat),
+      paperOpts:PAPERS.map(([n,c])=>({n,c,ring:ring(S.paper===c),pick:()=>this.commit({paper:c})})),
+      sizeOpts:SIZES.map(z=>({...z,bg:S.size===z.id?'#fff':'#F7F3EC',ring:S.size===z.id?'inset 0 0 0 2px #4F7A60':'none',pick:()=>this.commit({size:z.id})})),
+      textureOpts:[['smooth','Smooth'],['linen','Linen'],['flecked','Recycled']].map(([k,l])=>({l,...seg(S.texture===k),pick:()=>this.commit({texture:k})})),
+      edgeOpts:[['plain','Plain'],['stitched','Stitched']].map(([k,l])=>({l,...seg(S.edge===k),pick:()=>this.commit({edge:k})})),
+      deselect:()=>{ if(S.sel) this.setState({sel:null}); },
+      cardH:sz.h, sizeLabel:`${sz.n} · ${sz.dims}`,
+      cardItems:items, staticItems, paper:S.paper, textureImg:TEXTURES[S.texture],
+      cardShadow:'0 1px 1px rgba(80,60,40,.14), 0 3px 6px rgba(80,60,40,.10), 0 28px 50px -20px rgba(80,60,40,.5)',
+      stitched:S.edge==='stitched', stitchColor:['#D6BC96','#E7B3B0'].includes(S.paper)?'rgba(255,250,240,.9)':'rgba(140,110,80,.5)',
+      hasSel:!!sel, noSel:!sel, selLabel:sel?LABEL[type]:'',
+      selIsGift:type==='gift', selIsBow:type==='bow', selIsText:type==='text',
+      colorLabel:type==='gift'?'Paper colour':type==='text'?'Ink':'Colour',
+      colorOpts:colorList.map(([n,c])=>({n,c,ring:ring(sel&&sel.color===c),pick:()=>this.updC({color:c})})),
+      patOpts:g?PATS.map(([k,n])=>{const p=pat(k,g[2]);return {n,c:g[1],img:p.img,size:p.size,ring:ring(sel.pattern===k),pick:()=>this.updC({pattern:k})};}):[],
+      ribbonOpts:RIBBONS.map(([n,c])=>({n,c,ring:ring(sel&&sel.ribbon===c),pick:()=>this.updC({ribbon:c})})),
+      rstyleOpts:[['twine','Twine'],['satin','Satin']].map(([k,l])=>({l,...seg(sel&&sel.rstyle===k),pick:()=>this.updC({rstyle:k})})),
+      bstyleOpts:[['satin','Satin bow'],['twine','Twine bow']].map(([k,l])=>({l,...seg(sel&&sel.bstyle===k),pick:()=>this.updC({bstyle:k})})),
+      tstyleOpts:[['strip','Paper strip'],['script','Script'],['stamp','Stamp']].map(([k,l])=>({l,...seg(sel&&sel.tstyle===k),pick:()=>this.updC({tstyle:k})})),
+      hollyTrack:sel&&sel.holly?'#4F7A60':'#D9D1C5', hollyKnob:sel&&sel.holly?'19px':'3px', toggleHolly:()=>this.updC({holly:!sel.holly}),
+      selText:sel&&sel.text||'', onSelText:e=>{const t=e.target.value; this.upd(()=>({text:t}));},
+      selMin:type?RANGE[type][0]:0, selMax:type?RANGE[type][1]:1, selSize:sel?sel.size:0, selRot:sel?Math.round(sel.rot||0):0,
+      onSize:e=>{const v=+e.target.value; this.upd(()=>({size:v}));}, onRot:e=>{const v=+e.target.value; this.upd(()=>({rot:v}));},
+      markHist:this.markHist,
+      dupSel:()=>{const id=this.id(); this.commit(s=>({items:[...s.items,{...sel,id,x:clamp(sel.x+5,0,100),y:clamp(sel.y+4,0,100)}],sel:id}));},
+      frontSel:()=>this.commit(s=>({items:[...s.items.filter(it=>it.id!==s.sel),sel]})),
+      removeSel:this.removeSel,
+      resetTpl:()=>{const t=tplItems(S.tpl); this.commit({paper:t.paper,texture:t.texture,edge:t.edge,items:t.items.map(it=>({rot:0,...it,id:this.id()})),sel:null});},
+      clearAll:()=>this.commit({items:[],sel:null}),
+      wishes:WISHES.map(([label,text])=>({label,text,pick:()=>this.setState({msg:'Dear ,\n\n'+text+'\n\nWith love,\n'})})),
+      fontOpts:FONTS.map(([k,l,ff,fs])=>({l,ff,fs,bg:S.font===k?'#fff':'#F7F3EC',ring:S.font===k?'inset 0 0 0 2px #4F7A60':'none',pick:()=>this.setState({font:k})})),
+      inkOpts:INKS.map(([n,c])=>({n,c,ring:ring(S.ink===c),pick:()=>this.setState({ink:c})})),
+      tsizeOpts:[['s','Small'],['m','Medium'],['l','Large']].map(([k,l])=>({l,...seg(S.tsize===k),pick:()=>this.setState({tsize:k})})),
+      msg:S.msg, onMsg:e=>this.setState({msg:e.target.value}), msgShown:S.msg||'Dear …',
+      msgFont:fnt[2], msgFs:(TSIZE[S.tsize]*FONT_SCALE[S.font]).toFixed(2)+'cqmin', ink:S.ink, msgPE:S.opened?'auto':'none',
+      coverTf:S.opened?'rotateY(-179deg)':'rotateY(0deg)', spreadShift:M||!S.opened?'-25%':'0%',
+      openLabel:S.opened?'Close the card':'Open the card', toggleOpen:()=>this.setState(s=>({opened:!s.opened})),
+      sendFront:S.sendView==='front', sendInside:S.sendView==='inside',
+      showFront:()=>this.setState({sendView:'front'}), showInside:()=>this.setState({sendView:'inside'}),
+      frontBg:S.sendView==='front'?'#fff':'transparent', insideBg:S.sendView==='inside'?'#fff':'transparent',
+      summary:`${sz.n} (${sz.dims}) · ${paperName} paper · ${S.items.length} decorations`,
+      sendEmail:()=>this.toast('Your card is on its way ✉'), copyLink:()=>this.toast('Link copied'), download:()=>this.toast('Preparing your print-ready file…'),
+      editFront:e=>{e.preventDefault(); this.go('editor');}, editInside:e=>{e.preventDefault(); this.go('inside');},
+      hasToast:!!S.toast, toast:S.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

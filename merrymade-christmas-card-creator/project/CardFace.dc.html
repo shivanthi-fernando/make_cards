@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div data-cardface="1" style="position:relative; width:100%; height:100%; container-type:size; background-color:{{ paper }}; background-image:{{ texture }}; border-radius:3px; overflow:hidden; box-shadow:{{ shadow }}; user-select:none; -webkit-user-select:none">
+  <sc-if value="{{ framed }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(70,50,30,.10), rgba(70,50,30,0) 4%), linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,0) 45%, rgba(60,40,20,.05)); pointer-events:none"></div>
+  </sc-if>
+  <sc-if value="{{ stitched }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:4cqmin; border:0.55cqmin dashed {{ stitchColor }}; pointer-events:none"></div>
+  </sc-if>
+  <sc-for list="{{ items }}" as="it" hint-placeholder-count="0">
+    <div onPointerDown="{{ it.down }}" style="position:absolute; left:{{ it.left }}; top:{{ it.top }}; width:{{ it.width }}; transform:{{ it.tf }}; z-index:{{ it.z }}; cursor:{{ it.cursor }}; touch-action:none">
+      <sc-if value="{{ it.isGift }}">
+        <div style="position:relative; width:100%; aspect-ratio:1">
+          <div style="position:absolute; inset:0; background-color:{{ it.color }}; background-image:{{ it.pImg }}; background-size:{{ it.pSize }}; border-radius:1.5%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06), 0 1px 1px rgba(0,0,0,.22), 0 5px 9px -4px rgba(40,25,10,.45)"></div>
+          <div style="position:absolute; left:50%; top:0; bottom:0; width:7%; transform:translateX(-50%); background:{{ it.ribbonBg }}; box-shadow:0 1px 1px rgba(0,0,0,.25)"></div>
+          <div style="position:absolute; top:50%; left:0; right:0; height:7%; transform:translateY(-50%); background:{{ it.ribbonBg }}; box-shadow:0 1px 1px rgba(0,0,0,.25)"></div>
+          <svg viewBox="0 0 100 60" style="position:absolute; left:50%; top:50%; width:64%; transform:translate(-50%,-58%); overflow:visible; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))"><g fill="none" stroke="{{ it.ribbon }}" stroke-width="4.5" stroke-linecap="round"><path d="M50 32 C36 8 12 8 15 24 C18 37 38 36 50 32Z"></path><path d="M50 32 C64 8 88 8 85 24 C82 37 62 36 50 32Z"></path><path d="M50 32 L38 58 M50 32 L62 58"></path></g><circle cx="50" cy="32" r="5" fill="{{ it.ribbon }}"></circle></svg>
+          <sc-if value="{{ it.holly }}">
+            <svg viewBox="0 0 100 56" style="position:absolute; left:50%; top:-23%; width:46%; transform:translateX(-50%); overflow:visible; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))"><path d="M50 40 C42 26 30 12 8 8 C12 14 9 18 14 22 C10 26 15 30 20 30 C20 36 28 38 34 37 C40 41 46 42 50 40Z" fill="{{ it.leaf }}"></path><path d="M50 40 C58 26 70 12 92 8 C88 14 91 18 86 22 C90 26 85 30 80 30 C80 36 72 38 66 37 C60 41 54 42 50 40Z" fill="{{ it.leaf }}"></path><path d="M50 40 L14 12 M50 40 L86 12" stroke="rgba(255,255,255,.35)" stroke-width="1.2"></path><circle cx="43" cy="44" r="7.5" fill="{{ it.berry }}"></circle><circle cx="56" cy="46" r="7.5" fill="{{ it.berry }}"></circle><circle cx="41" cy="41.5" r="2" fill="rgba(255,255,255,.55)"></circle><circle cx="54" cy="43.5" r="2" fill="rgba(255,255,255,.55)"></circle></svg>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ it.isSnow }}">
+        <svg viewBox="-50 -50 100 100" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.25))"><g stroke="{{ it.color }}" stroke-width="7" stroke-linecap="round" fill="none"><g><path d="M0 0V-44M0-18L-11-29M0-18L11-29M0-31L-8-39M0-31L8-39"></path></g><g transform="rotate(60)"><path d="M0 0V-44M0-18L-11-29M0-18L11-29M0-31L-8-39M0-31L8-39"></path></g><g transform="rotate(120)"><path d="M0 0V-44M0-18L-11-29M0-18L11-29M0-31L-8-39M0-31L8-39"></path></g><g transform="rotate(180)"><path d="M0 0V-44M0-18L-11-29M0-18L11-29M0-31L-8-39M0-31L8-39"></path></g><g transform="rotate(240)"><path d="M0 0V-44M0-18L-11-29M0-18L11-29M0-31L-8-39M0-31L8-39"></path></g><g transform="rotate(300)"><path d="M0 0V-44M0-18L-11-29M0-18L11-29M0-31L-8-39M0-31L8-39"></path></g></g><circle r="9" fill="{{ it.color }}"></circle><circle r="3" fill="rgba(255,255,255,.35)"></circle></svg>
+      </sc-if>
+      <sc-if value="{{ it.isPearl }}">
+        <div style="width:100%; aspect-ratio:1; border-radius:50%; background:{{ it.bg }}; box-shadow:0 1px 1.5px rgba(40,25,10,.35)"></div>
+      </sc-if>
+      <sc-if value="{{ it.isButton }}">
+        <svg viewBox="0 0 100 100" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1.5px 2px rgba(40,25,10,.4))"><circle cx="50" cy="50" r="48" fill="{{ it.color }}"></circle><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="2"></circle><circle cx="50" cy="50" r="35" fill="rgba(0,0,0,.06)" stroke="rgba(255,255,255,.35)" stroke-width="3"></circle><circle cx="40" cy="40" r="6" fill="rgba(50,30,15,.5)"></circle><circle cx="60" cy="40" r="6" fill="rgba(50,30,15,.5)"></circle><circle cx="40" cy="60" r="6" fill="rgba(50,30,15,.5)"></circle><circle cx="60" cy="60" r="6" fill="rgba(50,30,15,.5)"></circle><path d="M16 36 A36 36 0 0 1 38 14" stroke="rgba(255,255,255,.45)" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>
+      </sc-if>
+      <sc-if value="{{ it.isBowSatin }}">
+        <svg viewBox="0 0 100 74" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.28))"><path d="M47 34 L30 70 L38 66 L43 73 L53 36Z" fill="{{ it.color }}" stroke="rgba(0,0,0,.14)" stroke-width="1"></path><path d="M53 34 L70 70 L62 66 L57 73 L47 36Z" fill="{{ it.color }}" stroke="rgba(0,0,0,.14)" stroke-width="1"></path><path d="M50 32 C34 4 4 6 10 26 C14 40 36 40 50 32Z" fill="{{ it.color }}" stroke="rgba(0,0,0,.14)" stroke-width="1"></path><path d="M50 32 C66 4 96 6 90 26 C86 40 64 40 50 32Z" fill="{{ it.color }}" stroke="rgba(0,0,0,.14)" stroke-width="1"></path><path d="M46 31 C34 18 18 16 18 25 M54 31 C66 18 82 16 82 25" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"></path><path d="M18 13 C27 9 36 13 42 21 M58 21 C64 13 73 9 82 13" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round"></path><rect x="43" y="25" width="14" height="14" rx="4" fill="{{ it.color }}" stroke="rgba(0,0,0,.2)" stroke-width="1"></rect></svg>
+      </sc-if>
+      <sc-if value="{{ it.isBowTwine }}">
+        <svg viewBox="0 0 100 74" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))"><g fill="none" stroke="{{ it.color }}" stroke-width="3.2" stroke-linecap="round"><path d="M50 32 C34 6 8 8 12 26 C15 39 36 39 50 32Z"></path><path d="M50 32 C66 6 92 8 88 26 C85 39 64 39 50 32Z"></path><path d="M50 32 C46 46 40 58 33 70 M50 32 C54 46 60 58 67 70 M50 32 C49 46 48 58 47 72"></path></g><circle cx="50" cy="32" r="4.5" fill="{{ it.color }}"></circle></svg>
+      </sc-if>
+      <sc-if value="{{ it.isHolly }}">
+        <svg viewBox="0 0 100 56" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))"><path d="M50 40 C42 26 30 12 8 8 C12 14 9 18 14 22 C10 26 15 30 20 30 C20 36 28 38 34 37 C40 41 46 42 50 40Z" fill="{{ it.leaf }}"></path><path d="M50 40 C58 26 70 12 92 8 C88 14 91 18 86 22 C90 26 85 30 80 30 C80 36 72 38 66 37 C60 41 54 42 50 40Z" fill="{{ it.leaf }}"></path><path d="M50 40 L14 12 M50 40 L86 12" stroke="rgba(255,255,255,.35)" stroke-width="1.2"></path><circle cx="43" cy="44" r="7.5" fill="{{ it.berry }}"></circle><circle cx="56" cy="46" r="7.5" fill="{{ it.berry }}"></circle><circle cx="41" cy="41.5" r="2" fill="rgba(255,255,255,.55)"></circle><circle cx="54" cy="43.5" r="2" fill="rgba(255,255,255,.55)"></circle></svg>
+      </sc-if>
+      <sc-if value="{{ it.isSprig }}">
+        <svg viewBox="0 0 100 40" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))"><g stroke="{{ it.color }}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M4 22 Q50 18 96 20"></path><path d="M10 21l8-12M10 21l8 12M18 20.6l8-12M18 20.6l8 12M26 20.3l8-12M26 20.3l8 12M34 20l8-11M34 20l8 11M42 19.8l7-11M42 19.8l7 11M50 19.7l7-10M50 19.7l7 10M58 19.7l6-9M58 19.7l6 9M66 19.8l6-8M66 19.8l6 8M74 19.9l5-7M74 19.9l5 7M82 20l5-6M82 20l5 6"></path></g></svg>
+      </sc-if>
+      <sc-if value="{{ it.isStar }}">
+        <svg viewBox="0 0 100 100" style="width:100%; display:block; overflow:visible; filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.3))"><polygon points="50,4 61,37 96,37 68,58 79,92 50,71 21,92 32,58 4,37 39,37" fill="{{ it.color }}" stroke="rgba(110,75,20,.35)" stroke-width="2" stroke-linejoin="round"></polygon><polygon points="50,4 61,37 50,50" fill="rgba(255,255,255,.32)"></polygon><polygon points="4,37 39,37 50,50" fill="rgba(255,255,255,.2)"></polygon><polygon points="96,37 68,58 50,50" fill="rgba(0,0,0,.08)"></polygon><polygon points="79,92 50,71 50,50" fill="rgba(0,0,0,.14)"></polygon><polygon points="21,92 32,58 50,50" fill="rgba(0,0,0,.05)"></polygon></svg>
+      </sc-if>
+      <sc-if value="{{ it.isText }}">
+        <div style="white-space:nowrap; font-family:{{ it.font }}; font-size:{{ it.fs }}; color:{{ it.ink }}; background:{{ it.tagBg }}; padding:{{ it.pad }}; box-shadow:{{ it.shadow }}; text-transform:{{ it.tt }}; letter-spacing:{{ it.ls }}; border:{{ it.border }}; line-height:1.15; border-radius:1px">{{ it.text }}</div>
+      </sc-if>
+      <sc-if value="{{ it.sel }}">
+        <div style="position:absolute; inset:-1.4cqmin; border:1.5px dashed #C2575A; border-radius:1.2cqmin; background:rgba(255,255,255,.08); pointer-events:none"></div>
+      </sc-if>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:296,&quot;height&quot;:420},&quot;items&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;any[]&quot;},&quot;paper&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F4ECDD&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;texture&quot;:{&quot;editor&quot;:null,&quot;default&quot;:&quot;none&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;shadow&quot;:{&quot;editor&quot;:null,&quot;default&quot;:&quot;none&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;framed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;stitched&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;stitchColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#B89470&quot;,&quot;tsType&quot;:&quot;string&quot;}}"></script>
+</body>
+</html>

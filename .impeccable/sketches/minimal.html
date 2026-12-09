@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merrymade — minimal &amp; modern (draft)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#F7F7F5;--surface:#FFFFFF;--ink:#16181A;--muted:#6B7075;--line:#E4E4E0;--accent:#1F5C45;--accent-ink:#FFFFFF;--stitch:#B23A3A;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:#D9D9D4;font-family:'Geist',system-ui,sans-serif;color:var(--ink);display:flex;gap:40px;justify-content:center;padding:32px;flex-wrap:wrap}
+.phone{width:390px;min-height:844px;background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.lbl{width:100%;text-align:center;font-size:14px;color:#55585C;margin:0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.4px}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.icon-btn svg{width:20px;height:20px}.icon-btn b{position:absolute;top:-4px;right:-4px;background:var(--accent);color:#fff;font-size:11px;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center}
+.hero{padding:12px 20px 0}
+h1{font-size:40px;line-height:1.02;letter-spacing:-1.6px;font-weight:600;margin:0 0 12px}
+.sub{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 18px}
+.orderby{display:flex;gap:16px;font-size:13px;color:var(--ink);padding-bottom:10px;border-bottom:1.5px dashed var(--stitch);margin-bottom:22px;flex-wrap:wrap}
+.orderby span{color:var(--muted)}.orderby strong{font-weight:600}
+.card{margin:0 20px 18px;background:var(--surface);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.photo{aspect-ratio:4/5;background:center 45%/cover}
+.meta{padding:14px 16px 16px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.name{font-weight:600;font-size:18px;letter-spacing:-.3px}.price{font-weight:600;font-size:16px}
+.free{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--accent);margin:4px 0 14px}.free svg{width:15px;height:15px}
+.btns{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:13px;border-radius:999px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn svg{width:17px;height:17px}
+.p{background:var(--accent);color:var(--accent-ink)}.g{background:var(--surface);border:1px solid var(--line)}
+.made{margin:8px 20px 28px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.made .thumb{width:64px;height:64px;border-radius:12px;background:center/cover;position:relative;flex:none}
+.made .thumb:after{content:"";position:absolute;inset:0;display:grid;place-items:center}
+.play{position:absolute;inset:0;display:grid;place-items:center;color:#fff}.play svg{width:22px;height:22px}
+.made strong{color:var(--ink);display:block;font-weight:600}
+</style></head><body>
+<p class="lbl">Minimal &amp; modern — home page (S1) and the customise screen (S2), phone size. Draft.</p>
+<div class="phone">
+  <nav><div class="logo">Merrymade</div><div class="icon-btn"><i data-lucide="shopping-bag"></i><b>2</b></div></nav>
+  <div class="hero">
+    <h1>Christmas cards, made by hand.</h1>
+    <p class="sub">Pick a design, make it yours, and it's handmade in Sri Lanka and posted. Or download it free.</p>
+    <div class="orderby"><strong>Order by</strong><span>Abroad 11 Dec</span><span>Sri Lanka 20 Dec</span><span>Colombo 22 Dec</span></div>
+  </div>
+  <div class="card"><div class="photo" style="background-image:url(file:///Users/shivanthif/Personal/Christmas/merrymade-christmas-card-creator/project/assets/card-gifts.jpg)"></div>
+    <div class="meta"><div class="row"><span class="name">Stack of presents</span><span class="price">Rs.___</span></div>
+    <div class="free"><i data-lucide="truck"></i>Free delivery in Sri Lanka</div>
+    <div class="btns"><div class="btn p"><i data-lucide="pencil"></i>Make it yours</div><div class="btn g">Use as is</div></div></div></div>
+  <div class="made"><div class="thumb" style="background-image:url(file:///Users/shivanthif/Personal/Christmas/merrymade-christmas-card-creator/project/assets/card-wreath.jpg)"><div class="play"><i data-lucide="play"></i></div></div><div><strong>How your card is made</strong>Made by hand in Sri Lanka</div></div>
+</div>
+<div class="phone">
+  <nav><div class="icon-btn"><i data-lucide="arrow-left"></i></div><div class="logo" style="font-size:16px">Make it yours</div><div class="icon-btn"><i data-lucide="undo-2"></i></div></nav>
+  <div style="padding:6px 40px 18px"><div class="photo" style="background-image:url(file:///Users/shivanthif/Personal/Christmas/merrymade-christmas-card-creator/project/assets/card-gifts.jpg);border-radius:6px;box-shadow:0 24px 40px -24px rgba(0,0,0,.45)"></div></div>
+  <div style="background:var(--surface);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 20px">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Present 1 · paper colour</div>
+    <div style="display:flex;gap:10px;margin-bottom:18px">
+      <span style="width:36px;height:36px;border-radius:50%;background:#C9585A;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)"></span><span style="width:36px;height:36px;border-radius:50%;background:#4F7A60"></span><span style="width:36px;height:36px;border-radius:50%;background:#EDC3C0"></span><span style="width:36px;height:36px;border-radius:50%;background:#C4A07A"></span><span style="width:36px;height:36px;border-radius:50%;background:#D3AE5A"></span><span style="width:36px;height:36px;border-radius:50%;background:#A6C3A3"></span></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Pattern</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px"><span class="btn g" style="padding:8px 14px;font-size:13px;background:var(--ink);color:#fff;border-color:var(--ink)">Dots</span><span class="btn g" style="padding:8px 14px;font-size:13px">Plain</span><span class="btn g" style="padding:8px 14px;font-size:13px">Stripes</span><span class="btn g" style="padding:8px 14px;font-size:13px">Flowers</span></div>
+    <div class="btn p">Next: write inside <i data-lucide="arrow-right"></i></div>
+  </div>
+</div>
+<script>lucide.createIcons()</script>
+</body></html>

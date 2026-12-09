@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merrymade — envelope hero (draft)</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--ground:#EEEEEB;--dot:rgba(0,0,0,.07);--ink:#16181A;--soft:#9A9EA3;--muted:#5E6368;--accent:#1F5C45;--env:#FBFAF7;--env-edge:#E3E0D8;--stitch:#C14848;--r:16px}
+body.sky{--ground:#BFD8EE;--dot:rgba(255,255,255,.35);--soft:#5E7C98}
+body.pine{--ground:#1F3D32;--dot:rgba(255,255,255,.06);--ink:#F4F3EE;--soft:#8FB3A2;--muted:#C9D6CF;--accent:#E9B949}
+body.pine .cta{color:#16181A}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Geist',system-ui,sans-serif;color:var(--ink);background:var(--ground);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:14px 14px;min-height:100vh;overflow-x:hidden;transition:background-color .4s}
+nav{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.5px}
+.navr{display:flex;gap:10px;align-items:center}
+.ib{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;position:relative;color:#16181A}
+.ib svg{width:20px;height:20px}.ib b{position:absolute;top:-3px;right:-3px;background:var(--accent);color:#fff;font-size:11px;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center}
+body.pine .ib b{color:#16181A}
+.hero{text-align:center;padding:28px 20px 0;position:relative;max-width:1200px;margin:0 auto}
+h1{font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-.03em;font-weight:700;margin:0}
+h1 span{display:block;color:var(--soft)}
+.sub{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:520px;margin:18px auto 22px;line-height:1.5}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.cta svg{width:18px;height:18px}
+.second{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+/* stage */
+.stage{position:relative;width:min(620px,92vw);margin:36px auto 0;height:calc(min(620px,92vw)*.78)}
+.env-back{position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--env-edge);border-radius:22px 22px 26px 26px}
+.cards{position:absolute;inset:0}
+.c{position:absolute;bottom:18%;width:38%;aspect-ratio:148/210;background:center/cover;border-radius:4px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.c1{left:31%;background-image:url(file:///Users/shivanthif/Personal/Christmas/merrymade-christmas-card-creator/project/uploads/4ff9fbefd1a49d09ef8d1faadf909524.jpg);background-size:141.8% auto;background-position:55.9% 44.2%;z-index:3;transform:translateY(55%) rotate(0deg)}
+.c2{left:10%;background-image:url(file:///Users/shivanthif/Personal/Christmas/merrymade-christmas-card-creator/project/uploads/2e6f3b14b425c28028cd50e4b33f096e.jpg);background-size:128% auto;background-position:45% 80%;z-index:2;transform:translateY(60%) rotate(-8deg)}
+.c3{right:10%;background-image:url(file:///Users/shivanthif/Personal/Christmas/merrymade-christmas-card-creator/project/uploads/f372a89c6754eb76cccb4d310c8a372a.jpg);background-size:134.2% auto;background-position:49% 85.3%;z-index:2;transform:translateY(60%) rotate(8deg)}
+.go .c1{transform:translateY(-8%) rotate(-2deg)}
+.go .c2{transform:translateY(12%) rotate(-10deg)}
+.go .c3{transform:translateY(14%) rotate(9deg)}
+.env-front{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:5;background:var(--env);border-radius:10px 10px 26px 26px;box-shadow:0 30px 50px -30px rgba(0,0,0,.45),inset 0 1px 0 #fff;overflow:hidden}
+.env-front:before{content:"";position:absolute;inset:12px;border:2px dashed var(--stitch);border-radius:18px;opacity:.75}
+.env-front svg.flap{position:absolute;inset:0;width:100%;height:100%}
+.stamp{position:absolute;right:7%;top:16%;width:62px;height:74px;background:#fff;padding:5px;transform:rotate(4deg);box-shadow:0 2px 4px rgba(0,0,0,.15);outline:4px dotted var(--env);outline-offset:-2px}
+.stamp div{width:100%;height:100%;background:var(--accent);display:grid;place-items:center;color:#fff}
+.stamp svg{width:26px;height:26px}
+.addr{position:absolute;left:9%;bottom:20%;text-align:left;font-size:13px;color:#5E6368;line-height:1.7}
+.addr i{display:block;width:150px;height:1px;background:#D2CEC4;margin:6px 0}
+/* floating notes */
+.float{position:absolute;z-index:6;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.35);font-size:13px;text-align:left;color:#16181A;animation:bob 6s ease-in-out infinite}
+.float strong{display:block;font-size:14px;margin-bottom:2px}
+.float .row{display:flex;align-items:center;gap:8px}.float svg{width:18px;height:18px;color:var(--stitch)}
+.f1{left:-4%;top:6%;transform:rotate(-5deg)}
+.f2{right:-6%;top:22%;transform:rotate(4deg);animation-delay:-3s}
+.f2 svg{color:#1F5C45}
+@keyframes bob{50%{translate:0 -6px}}
+.swap{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:#fff;padding:8px 12px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);font-size:13px;align-items:center;z-index:20;color:#16181A}
+.swap button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;outline:1px solid #ccc;cursor:pointer}
+.swap .rp{border:none;outline:none;width:auto;height:auto;background:#16181A;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px}
+@media (max-width:600px){.stage{height:calc(92vw*1.05);margin-top:28px}.c{width:44%}.c1{left:28%}.go .c1{transform:translateY(-40%) rotate(-2deg)}.go .c2{transform:translateY(0) rotate(-10deg)}.go .c3{transform:translateY(2%) rotate(9deg)}.env-front{height:40%}.f1{left:0;top:-4%}.f2{right:0;top:18%}.f1{left:0;top:-2%}.f2{right:0;top:30%}.float{padding:9px 11px;font-size:12px}.addr{display:none}}
+@media (prefers-reduced-motion:reduce){.c,.float{transition:none;animation:none}}
+</style></head><body>
+<nav><div class="logo">Merrymade</div><div class="navr"><div class="ib"><i data-lucide="shopping-bag"></i><b>2</b></div></div></nav>
+<section class="hero">
+  <h1>Christmas cards<span>made by hand.</span></h1>
+  <p class="sub">Pick a design, make it yours, and it's handmade in Sri Lanka and posted. Or download it free.</p>
+  <a class="cta" href="#">Start a card <i data-lucide="arrow-right"></i></a>
+  <span class="second">Free delivery in Sri Lanka</span>
+  <div class="stage" id="stage">
+    <div class="env-back"></div>
+    <div class="cards"><div class="c c2"></div><div class="c c3"></div><div class="c c1"></div></div>
+    <div class="env-front">
+      <svg class="flap" viewBox="0 0 100 46" preserveAspectRatio="none"><path d="M0 0 L50 30 L100 0" fill="none" stroke="#E3E0D8" stroke-width=".6"/></svg>
+      <div class="stamp"><div><i data-lucide="gift"></i></div></div>
+      <div class="addr">To someone you love<i></i>Made by hand in Sri Lanka<i></i></div>
+    </div>
+    <div class="float f1"><div class="row"><i data-lucide="calendar-check"></i><div><strong>Order by 20 Dec</strong>Sri Lanka · Abroad 11 Dec</div></div></div>
+    <div class="float f2"><div class="row"><i data-lucide="truck"></i><div><strong>Free delivery</strong>anywhere in Sri Lanka</div></div></div>
+  </div>
+</section>
+<div class="swap">Background: <button style="background:#EEEEEB" onclick="document.body.className=''"></button><button style="background:#BFD8EE" onclick="document.body.className='sky'"></button><button style="background:#1F3D32" onclick="document.body.className='pine'"></button><button class="rp" onclick="replay()">Replay</button></div>
+<script>
+lucide.createIcons();
+const s=document.getElementById('stage');
+function replay(){s.classList.remove('go');void s.offsetWidth;setTimeout(()=>s.classList.add('go'),250)}
+replay();
+</script>
+</body></html>
